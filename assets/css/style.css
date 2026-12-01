@@ -244,9 +244,24 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);
 .sprof .screds li{white-space:nowrap;font-size:12px;font-weight:700;color:#07807b;background:#e6f7f6;border-radius:999px;padding:5px 12px;margin:0;line-height:1.5}
 .sprof .screds li::before{content:none}
 .sprof .stext p{font-size:14px;line-height:1.95;margin:0 0 .8em;text-align:left;text-wrap:pretty;line-break:strict}
-.sprof figure{margin:16px 0 0;text-align:center}
-.sprof figure img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border-radius:6px}
-.sprof figcaption{font-size:11px;color:#7a8a8a;margin-top:6px}
+.ph-wrap .slic{position:absolute;left:-18px;bottom:-56px;width:40%;z-index:3;transform:rotate(-7deg);
+  filter:drop-shadow(0 10px 12px rgba(0,0,0,.3));transition:transform .35s ease}
+.ph-wrap .slic img{display:block;width:100%;height:auto;border-radius:3px}
+.staff-real:nth-child(2) .slic{left:auto;right:-16px;transform:rotate(7deg)}
+.staff-real:hover .slic{transform:translateY(-8px) rotate(0)}
+.staff-real .ph-wrap{margin-bottom:62px}
+.sprof .smore{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.sprof .stext{max-height:112px;overflow:hidden;transition:max-height .7s ease;
+  -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.sprof .smore:checked~.stext{max-height:1200px;-webkit-mask-image:none;mask-image:none}
+.sprof .smore-btn{display:block;width:max-content;margin:10px auto 0;padding:9px 26px;border:1.5px solid #0abab5;border-radius:999px;
+  color:#07807b;background:#fff;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap;cursor:pointer;transition:background .25s}
+.sprof .smore-btn:hover{background:#e6f7f6}
+.sprof .smore-btn::after{content:" ▼";font-size:10px}
+.sprof .smore:checked~.smore-btn::after{content:" ▲"}
+.sprof .smore-btn .c,.sprof .smore:checked~.smore-btn .o{display:none}
+.sprof .smore:checked~.smore-btn .c{display:inline}
+.sprof .smore:focus-visible~.smore-btn{outline:3px solid #0abab5;outline-offset:2px}
 .staff-grid{align-items:start}
 
 /* ===================== ギャラリー ===================== */
