@@ -264,6 +264,12 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);
 .sprof .smore-btn .c,.sprof .smore:checked~.smore-btn .o{display:none}
 .sprof .smore:checked~.smore-btn .c{display:inline}
 .sprof .smore:focus-visible~.smore-btn{outline:3px solid #0abab5;outline-offset:2px}
+.sprof .shist{margin-top:14px;border-top:1px solid #d5eeec;padding-top:12px}
+.sprof .shist .shist-t{font-weight:700;color:#07807b;margin:0 0 8px !important}
+.sprof .shist ul{list-style:none !important;margin:0 !important;padding:0 !important}
+.sprof .shist li{display:grid;grid-template-columns:6.4em 1fr;column-gap:4px;font-size:12px;line-height:1.7;margin:0 0 8px;padding:0;text-align:left}
+.sprof .shist li::before{content:none !important}
+.sprof .shist li b{font-weight:700;white-space:nowrap}
 .staff-grid{align-items:start}
 
 /* ===================== ギャラリー ===================== */
