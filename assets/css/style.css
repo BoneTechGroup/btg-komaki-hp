@@ -244,11 +244,13 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);
 .sprof .screds li{white-space:nowrap;font-size:12px;font-weight:700;color:#07807b;background:#e6f7f6;border-radius:999px;padding:5px 12px;margin:0;line-height:1.5}
 .sprof .screds li::before{content:none}
 .sprof .stext p{font-size:14px;line-height:1.95;margin:0 0 .8em;text-align:left;text-wrap:pretty;line-break:strict}
-.ph-wrap .slic{position:absolute;left:-18px;bottom:-56px;width:40%;z-index:3;transform:rotate(-7deg);
+.ph-wrap .slic{position:absolute;left:-18px;bottom:-50px;width:38%;z-index:3;transform:rotate(-7deg);
   filter:drop-shadow(0 10px 12px rgba(0,0,0,.3));transition:transform .35s ease}
 .ph-wrap .slic img{display:block;width:100%;height:auto;border-radius:3px}
 .staff-real:nth-child(2) .slic{left:auto;right:-16px;transform:rotate(7deg)}
 .staff-real:hover .slic{transform:translateY(-8px) rotate(0)}
+.staff-real .ph-wrap .schibi{width:28%;right:-16px;bottom:-42px}
+.staff-real:nth-child(2) .ph-wrap .schibi{right:auto;left:-16px}
 .staff-real .ph-wrap{margin-bottom:62px}
 .sprof .smore{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .sprof .stext{max-height:112px;overflow:hidden;transition:max-height .7s ease;
