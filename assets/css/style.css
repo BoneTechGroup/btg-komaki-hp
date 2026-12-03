@@ -287,6 +287,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);
 .sprof .shist li{display:grid;grid-template-columns:6.4em 1fr;column-gap:4px;font-size:12px;line-height:1.7;margin:0 0 8px;padding:0;text-align:left}
 .sprof .shist li::before{content:none !important}
 .sprof .shist li b{font-weight:700;white-space:nowrap}
+#staff-iwai,#staff-murase{scroll-margin-top:90px}
 .staff-grid{align-items:start}
 
 /* ===================== ギャラリー ===================== */
