@@ -215,6 +215,23 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);
   width:20px;height:20px;border-top:3px solid var(--tiffany-light);border-right:3px solid var(--tiffany-light);
   rotate:45deg;z-index:2}
 
+/* ===================== 実際の症例紹介 ===================== */
+.reports{padding:80px 0;background:#fff}
+.rp-list{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;list-style:none;margin:0;padding:0}
+.rp-list[hidden],.rp-empty[hidden],.rp-note[hidden],.rp-more[hidden]{display:none}
+.rp-list li{width:calc((100% - 44px)/3)}
+.rp-list a{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid #e4f2f1;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .28s,box-shadow .28s}
+.rp-list a:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.rp-list img{display:block;width:100%;height:auto}
+.rp-noimg{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:linear-gradient(135deg,#e6f7f6,#c9ecea);color:#07807b;font-weight:800;letter-spacing:.2em}
+.rp-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:12px 14px 4px;font-size:.9rem;font-weight:800;line-height:1.65}
+.rp-date{margin:auto 14px 12px;font-size:.72rem;color:var(--ink-soft)}
+.rp-empty{max-width:420px;margin:0 auto;padding:26px 18px;border:1.5px dashed #9bdcd8;border-radius:14px;text-align:center;color:var(--ink-soft);font-size:.9rem;line-height:2}
+.rp-note{text-align:center;font-size:.74rem;color:var(--ink-soft);margin-top:18px}
+.rp-more{text-align:center;margin-top:26px}
+@media(max-width:820px){.rp-list li{width:calc((100% - 22px)/2)}}
+@media(max-width:560px){.reports{padding:60px 0}.rp-list{gap:12px}.rp-list li{width:calc((100% - 12px)/2)}.rp-title{font-size:.76rem;margin:8px 9px 3px}.rp-date{margin:auto 9px 9px;font-size:.64rem}.rp-noimg{font-size:.72rem}}
+
 /* ===================== スタッフ ===================== */
 .staff{padding:88px 0}
 .staff-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;max-width:820px;margin:0 auto}

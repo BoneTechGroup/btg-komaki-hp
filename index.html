@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="vi" href="https://jiko.sekkotsuin-komaki.com/vi/">
 <link rel="alternate" hreflang="x-default" href="https://jiko.sekkotsuin-komaki.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="assets/css/style.css?v=20261203a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261203b">
 <link rel="stylesheet" href="assets/css/症状ページ.css">
 </head>
 <body>
@@ -273,6 +273,49 @@
     </div>
   </div>
 </section>
+
+<!-- ============ 実際の症例紹介（ブログのカテゴリー「症例紹介」を自動表示） ============ -->
+<section class="reports" id="reports">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en">CASE REPORT</span>
+      <h2><span class="nb">実際の</span><span class="nb hl">症例紹介</span></h2>
+      <p>ご来院いただいた方のお悩みと、<br>施術の経過をご紹介します。</p>
+    </div>
+    <ul class="rp-list" hidden></ul>
+    <p class="rp-empty">症例記事は準備中です。<br>順次公開していきます。</p>
+    <p class="rp-note" hidden>※掲載内容は一例で、<br class="sp">経過には個人差があります。</p>
+    <div class="rp-more" hidden><a class="btn btn-ghost btn-lg" href="https://jiko.sekkotsuin-komaki.com/blog/category/case/">症例一覧を見る</a></div>
+  </div>
+</section>
+<script>
+(function () {
+  var sec = document.getElementById('reports');
+  var url = 'https://jiko.sekkotsuin-komaki.com/blog/wp-json/wp/v2/posts?categories=50&per_page=6&_embed=wp:featuredmedia&_fields=link,title,date,_links,_embedded';
+  var text = function (html) { return new DOMParser().parseFromString(html, 'text/html').body.textContent; };
+  var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+  fetch(url).then(function (r) { return r.ok ? r.json() : []; }).then(function (posts) {
+    if (!Array.isArray(posts) || !posts.length) return;
+    var list = sec.querySelector('.rp-list');
+    posts.forEach(function (p) {
+      var li = el('li'), a = el('a'); a.href = p.link;
+      var m = p._embedded && p._embedded['wp:featuredmedia'] && p._embedded['wp:featuredmedia'][0];
+      if (m && m.source_url) {
+        var sizes = (m.media_details && m.media_details.sizes) || {};
+        var img = el('img'); img.src = (sizes.medium_large || sizes.large || m).source_url; img.alt = ''; img.loading = 'lazy'; a.appendChild(img);
+      } else { a.appendChild(el('span', 'rp-noimg', '症例紹介')); }
+      a.appendChild(el('span', 'rp-title', text(p.title.rendered)));
+      var d = p.date.slice(0, 10).split('-');
+      a.appendChild(el('span', 'rp-date', d[0] + '年' + Number(d[1]) + '月' + Number(d[2]) + '日'));
+      li.appendChild(a); list.appendChild(li);
+    });
+    list.hidden = false;
+    sec.querySelector('.rp-empty').hidden = true;
+    sec.querySelector('.rp-note').hidden = false;
+    sec.querySelector('.rp-more').hidden = false;
+  }).catch(function () {});
+})();
+</script>
 
 <!-- ============ 選ばれる理由 ============ -->
 <section class="reasons" id="reasons">
