@@ -154,6 +154,15 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);
 .marquee .track span::before{content:"◆ ";color:var(--tiffany-light)}
 @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
+/* ===================== お知らせ（年末年始の休診） ===================== */
+.notice{background:#fff;padding:60px 0 52px}
+.notice .sec-head{margin-bottom:30px}
+.notice-img{max-width:760px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(32,49,58,.14)}
+.notice-img img{display:block;width:100%;height:auto}
+.notice-cap{max-width:760px;margin:18px auto 0;text-align:center;color:var(--ink-soft);font-size:.92rem;line-height:1.9}
+.notice-cap span{display:inline-block}
+@media(max-width:600px){.notice{padding:44px 0 36px}.notice .sec-head{margin-bottom:22px}.notice-cap{font-size:.86rem}}
+
 /* ===================== お悩み ===================== */
 .worry{background:var(--tiffany-pale);padding:80px 0}
 .worry-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
